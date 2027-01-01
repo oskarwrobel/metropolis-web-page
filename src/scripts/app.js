@@ -1,5 +1,3 @@
-/* eslint-env browser */
-
 import Parallax from "parallax-js";
 import { loadImages, blink, horizontalMove, random, repeat, wait } from "./utils";
 
@@ -24,8 +22,6 @@ import img18 from "../images/cloud-3.png";
 import img19 from "../images/crime-scene.png";
 import img20 from "../images/moon.png";
 
-import "./analytics";
-
 export async function app() {
   const progressElement = document.querySelector("#progress");
 
@@ -33,7 +29,6 @@ export async function app() {
   await wait(0.3); // To finish progress animation (visual purpose).
 
   // Parallax effect.
-  // eslint-disable-next-line no-new
   new Parallax(document.getElementById("scene"));
 
   // Moving clouds and birds on the sky.
