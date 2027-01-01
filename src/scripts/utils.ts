@@ -1,9 +1,9 @@
-export function loadImages(images, onProgress) {
+export function loadImages(images: string[], onProgress: (value: number) => void): Promise<void[]> {
   let loadedImages = 0;
 
   return Promise.all(
     images.map((imagePath) => {
-      return new Promise((resolve, reject) => {
+      return new Promise<void>((resolve, reject) => {
         const imageElement = new Image();
 
         imageElement.addEventListener("load", () => {
@@ -17,7 +17,12 @@ export function loadImages(images, onProgress) {
   );
 }
 
-export function horizontalMove(element, direction, duration, delay) {
+export function horizontalMove(
+  element: HTMLElement,
+  direction: "left" | "right",
+  duration: number,
+  delay: number,
+): void {
   repeat(
     async () => {
       const elementWidth = element.clientWidth;
@@ -26,8 +31,9 @@ export function horizontalMove(element, direction, duration, delay) {
 
       element.style.width = element.clientWidth + "px";
 
+      // An empty string clears an inline style; assigning null did the same in browsers.
       await requestAnimationFramePromise(() => {
-        element.style.transition = null;
+        element.style.transition = "";
       });
 
       await requestAnimationFramePromise(() => {
@@ -48,7 +54,7 @@ export function horizontalMove(element, direction, duration, delay) {
   );
 }
 
-export function blink(element, getBlinkingDuration, getRepeatDelay) {
+export function blink(element: HTMLElement, getBlinkingDuration: () => number, getRepeatDelay: () => number): void {
   repeat(async () => {
     element.classList.add("blink");
     await wait(getBlinkingDuration());
@@ -56,15 +62,15 @@ export function blink(element, getBlinkingDuration, getRepeatDelay) {
   }, getRepeatDelay);
 }
 
-export function random(min, max) {
+export function random(min: number, max: number): number {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
-export function wait(time) {
+export function wait(time: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, time * 1000));
 }
 
-export function repeat(callback, getRepeatDelay, howMany = Infinity) {
+export function repeat(callback: () => unknown, getRepeatDelay: () => number, howMany = Infinity): void {
   let repeatCounter = 0;
 
   callback();
@@ -82,7 +88,7 @@ export function repeat(callback, getRepeatDelay, howMany = Infinity) {
   }, getRepeatDelay() * 1000);
 }
 
-export function requestAnimationFramePromise(cb) {
+export function requestAnimationFramePromise(cb: () => void): Promise<void> {
   return new Promise((resolve) =>
     requestAnimationFrame(() => {
       cb();

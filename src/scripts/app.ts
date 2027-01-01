@@ -23,23 +23,23 @@ import img19 from "../images/crime-scene.png";
 import img20 from "../images/moon.png";
 
 export async function app() {
-  const progressElement = document.querySelector("#progress");
+  const progressElement = document.querySelector<HTMLElement>("#progress")!;
 
   await loadImages(images, (value) => (progressElement.style.width = `${value}%`));
   await wait(0.3); // To finish progress animation (visual purpose).
 
   // Parallax effect.
-  new Parallax(document.getElementById("scene"));
+  new Parallax(document.getElementById("scene")!);
 
   // Moving clouds and birds on the sky.
-  horizontalMove(document.querySelector("#birds"), "left", 50, 10);
-  horizontalMove(document.querySelector("#cloud-1"), "right", 60, 0);
-  horizontalMove(document.querySelector("#cloud-2"), "right", 45, 15);
-  horizontalMove(document.querySelector("#cloud-3"), "right", 55, 10);
+  horizontalMove(document.querySelector<HTMLElement>("#birds")!, "left", 50, 10);
+  horizontalMove(document.querySelector<HTMLElement>("#cloud-1")!, "right", 60, 0);
+  horizontalMove(document.querySelector<HTMLElement>("#cloud-2")!, "right", 45, 15);
+  horizontalMove(document.querySelector<HTMLElement>("#cloud-3")!, "right", 55, 10);
 
   // Blinking "Kosmos" neon.
   blink(
-    document.querySelector("#neon"),
+    document.querySelector<HTMLElement>("#neon")!,
     () => random(0.4, 1),
     () => random(8, 12),
   );
@@ -67,7 +67,7 @@ export async function app() {
   document.body.classList.remove("loading");
 }
 
-const images = [
+const images: string[] = [
   img1,
   img2,
   img3,
